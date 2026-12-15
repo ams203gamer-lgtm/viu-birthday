@@ -43,14 +43,15 @@
     .wish p{color:#947984;line-height:1.8}
     .final{margin:35px auto 0;text-align:center;padding:35px 16px;border-top:1px solid #eecbd5}
     .brother-note{max-width:690px;margin:10px auto 30px;padding:24px 20px;text-align:center;border:1px solid #f4d8df;border-radius:24px;background:#ffffffb8;color:#8d5c70;line-height:1.8}
-    .song-card{display:none;max-width:760px;margin:28px auto 0;padding:24px;background:#ffffffb8;border:1px solid #f4d8df;border-radius:26px;box-shadow:0 14px 40px #a45e7612}
-    .song-card h2{font:700 clamp(1.7rem,5vw,2.5rem) 'Playfair Display',serif;color:#75495a;text-align:center;margin:4px 0 8px}
-    .song-card p{text-align:center;color:#947984;line-height:1.7}
-    .song-card.show{display:block;animation:appear .6s ease}
-    .song-card.playing-mini{position:fixed;z-index:20;right:14px;bottom:14px;width:min(240px,calc(100vw - 28px));margin:0;padding:12px;border-radius:18px;box-shadow:0 12px 35px #75495a40}
+    /* Keep the YouTube audio source active, but completely out of the visible page. */
+    .song-card{display:block;position:fixed;left:-10000px;top:0;width:200px;height:200px;margin:0;padding:0;overflow:hidden;opacity:0;pointer-events:none;border:0;background:transparent}
+    .song-card h2{display:none}
+    .song-card p{display:none}
+    .song-card.show{display:block}
+    .song-card.playing-mini{left:-10000px;right:auto;bottom:auto;z-index:-1}
     .song-card.playing-mini h2,.song-card.playing-mini p{display:none}
-    .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#f7e6eb;margin-top:0}
-    .song-card:not(.playing-mini) .video-frame{margin-top:18px}
+    .video-frame{position:relative;width:200px;height:200px;overflow:hidden;border-radius:0;background:transparent;margin:0}
+    .song-card:not(.playing-mini) .video-frame{margin-top:0}
     .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .final .bear-small{font-size:2.2rem}
     .final h2{font:800 clamp(1.8rem,6vw,3.1rem) 'Playfair Display',serif;color:#bd6e88;margin:12px 0}
