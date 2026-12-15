@@ -104,9 +104,8 @@
       <h2 id="brother-song-title">A Punjabi song for two brothers 🤝</h2>
       <p><strong>“Sakke Bhra” — Ekam Chanoli</strong><br>A Punjabi song about two brothers standing by each other, family love and staying together.</p>
       <div class="video-frame">
-        <iframe id="songPlayer" src="about:blank" title="Sakke Bhra by Ekam Chanoli — official music video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        <iframe id="songPlayer" src="about:blank" title="Sakke Bhra by Ekam Chanoli" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" allowfullscreen></iframe>
       </div>
-      <p><a href="https://www.youtube.com/watch?v=r8J-Dp9SGMw" target="_blank" rel="noopener noreferrer" style="color:#a45c74;font-weight:700">Watch on YouTube ↗</a></p>
     </section>
     <section class="final">
       <div class="bear-small" aria-hidden="true">🐻💤</div>
@@ -137,7 +136,7 @@
       songCard.classList.toggle('playing-mini', awake);
       if (awake) {
         // The wake button click is the user's gesture, so start the song here.
-        songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&autoplay=1&playsinline=1&rel=0';
+        songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=0&end=105&autoplay=1&playsinline=1&loop=1&playlist=r8J-Dp9SGMw&controls=0&rel=0&modestbranding=1';
         setTimeout(() => brotherNote.scrollIntoView({behavior: 'smooth', block: 'center'}), 250);
       } else {
         songPlayer.src = 'about:blank';
