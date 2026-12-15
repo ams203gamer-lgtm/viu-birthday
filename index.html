@@ -47,7 +47,10 @@
     .song-card h2{font:700 clamp(1.7rem,5vw,2.5rem) 'Playfair Display',serif;color:#75495a;text-align:center;margin:4px 0 8px}
     .song-card p{text-align:center;color:#947984;line-height:1.7}
     .song-card.show{display:block;animation:appear .6s ease}
-    .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#f7e6eb;margin-top:18px}
+    .song-card.playing-mini{position:fixed;z-index:20;right:14px;bottom:14px;width:min(240px,calc(100vw - 28px));margin:0;padding:12px;border-radius:18px;box-shadow:0 12px 35px #75495a40}
+    .song-card.playing-mini h2,.song-card.playing-mini p{display:none}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#f7e6eb;margin-top:0}
+    .song-card:not(.playing-mini) .video-frame{margin-top:18px}
     .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .final .bear-small{font-size:2.2rem}
     .final h2{font:800 clamp(1.8rem,6vw,3.1rem) 'Playfair Display',serif;color:#bd6e88;margin:12px 0}
@@ -101,7 +104,7 @@
       <h2 id="brother-song-title">A Punjabi song for two brothers 🤝</h2>
       <p><strong>“Sakke Bhra” — Ekam Chanoli</strong><br>A Punjabi song about two brothers standing by each other, family love and staying together.</p>
       <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&rel=0" title="Sakke Bhra by Ekam Chanoli — official music video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <iframe id="songPlayer" src="about:blank" title="Sakke Bhra by Ekam Chanoli — official music video" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
       <p><a href="https://www.youtube.com/watch?v=r8J-Dp9SGMw" target="_blank" rel="noopener noreferrer" style="color:#a45c74;font-weight:700">Watch on YouTube ↗</a></p>
     </section>
@@ -118,6 +121,8 @@
     const zzz = document.getElementById('zzz');
     const surprise = document.getElementById('surprise');
     const songCard = document.querySelector('.song-card');
+    const songPlayer = document.getElementById('songPlayer');
+    const brotherNote = document.querySelector('.brother-note');
     let awake = false;
     button.addEventListener('click', () => {
       awake = !awake;
@@ -129,7 +134,14 @@
       zzz.style.display = awake ? 'none' : 'block';
       surprise.classList.toggle('show', awake);
       songCard.classList.toggle('show', awake);
-      if (awake) { setTimeout(() => songCard.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); }
+      songCard.classList.toggle('playing-mini', awake);
+      if (awake) {
+        // The wake button click is the user's gesture, so start the song here.
+        songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&autoplay=1&playsinline=1&rel=0';
+        setTimeout(() => brotherNote.scrollIntoView({behavior: 'smooth', block: 'center'}), 250);
+      } else {
+        songPlayer.src = 'about:blank';
+      }
       button.textContent = awake ? 'Give the bear another nap 😴' : 'Wake the birthday bear ✨';
     });
   </script>
