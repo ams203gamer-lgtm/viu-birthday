@@ -87,6 +87,18 @@
     .lock-countdown-finished{font:800 clamp(1.15rem,5vw,1.8rem) Georgia,serif;color:#173b59;line-height:1.25}
     @media(max-width:380px){.lock-panel{padding:24px 14px}.lock-countdown{padding:14px 7px}.lock-countdown-grid{gap:4px}.lock-countdown-unit{padding:11px 1px 9px}}
 
+
+    /* Grand Line birthday unlock celebration */
+    .celebration-overlay{position:fixed;inset:0;z-index:2000;overflow:hidden;pointer-events:none}
+    .celebration-piece{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:var(--h);border-radius:2px;background:var(--c);opacity:0;transform:translate3d(0,0,0) rotate(0);animation:grandLineConfetti var(--duration) cubic-bezier(.12,.62,.35,1) var(--delay) forwards}
+    .celebration-piece.round{border-radius:50%}
+    .celebration-popper{position:absolute;top:38%;font-size:clamp(3rem,12vw,6rem);filter:drop-shadow(0 8px 8px #17324b30);animation:popperBlast 1.15s cubic-bezier(.15,.8,.25,1) both}
+    .celebration-popper.left{left:5%;--tilt:-24deg}
+    .celebration-popper.right{right:5%;--tilt:24deg;animation-delay:.12s}
+    @keyframes grandLineConfetti{0%{opacity:0;transform:translate3d(0,-4vh,0) rotate(0)}8%{opacity:1}100%{opacity:.95;transform:translate3d(var(--drift),115vh,0) rotate(var(--spin))}}
+    @keyframes popperBlast{0%{opacity:0;transform:scale(.2) rotate(var(--tilt))}45%{opacity:1;transform:scale(1.18) rotate(var(--tilt))}75%{opacity:1;transform:scale(1) rotate(var(--tilt))}100%{opacity:0;transform:scale(.85) rotate(var(--tilt))}}
+    @media(prefers-reduced-motion:reduce){.celebration-piece,.celebration-popper{animation-duration:.8s!important}}
+
     /* One Piece-inspired pirate adventure theme */
     :root{--pink:#e6b85c;--deep:#b77a24;--ink:#17324b;--cream:#fff4d8;--soft:#f8e7bd}
     body{color:#17324b;background:radial-gradient(circle at 12% 12%,#c8e7ed 0,transparent 30%),radial-gradient(circle at 88% 78%,#e9c77d 0,transparent 28%),linear-gradient(135deg,#d8edf0,#f6e7c2 55%,#e8c98b)}
@@ -225,9 +237,41 @@
     const unlockForm = document.getElementById('unlockForm');
     const unlockKey = document.getElementById('unlockKey');
     const lockError = document.getElementById('lockError');
+    function launchBirthdayCelebration() {
+      const overlay = document.createElement('div');
+      overlay.className = 'celebration-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      const leftPopper = document.createElement('div');
+      leftPopper.className = 'celebration-popper left';
+      leftPopper.textContent = '🎉';
+      const rightPopper = document.createElement('div');
+      rightPopper.className = 'celebration-popper right';
+      rightPopper.textContent = '🎊';
+      overlay.append(leftPopper, rightPopper);
+      const colors = ['#e63946','#f4b942','#1e78a5','#2a9d8f','#f7f0d5','#b565a7'];
+      for (let i = 0; i < 95; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'celebration-piece' + (i % 4 === 0 ? ' round' : '');
+        piece.style.setProperty('--x', (Math.random() * 100) + 'vw');
+        piece.style.setProperty('--w', (5 + Math.random() * 8) + 'px');
+        piece.style.setProperty('--h', (8 + Math.random() * 12) + 'px');
+        piece.style.setProperty('--c', colors[i % colors.length]);
+        piece.style.setProperty('--drift', ((Math.random() - .5) * 34) + 'vw');
+        piece.style.setProperty('--spin', ((Math.random() > .5 ? 1 : -1) * (360 + Math.random() * 900)) + 'deg');
+        piece.style.setProperty('--duration', (3.2 + Math.random() * 2.2) + 's');
+        piece.style.setProperty('--delay', (Math.random() * .65) + 's');
+        overlay.appendChild(piece);
+      }
+      document.body.appendChild(overlay);
+      window.setTimeout(() => overlay.remove(), 6500);
+    }
+    let birthdayPageOpened = false;
     function openBirthdayPage() {
+      if (birthdayPageOpened) return;
+      birthdayPageOpened = true;
       lockScreen.style.display = 'none';
       document.body.classList.remove('locked');
+      launchBirthdayCelebration();
     }
     document.body.classList.add('locked');
     if (Date.now() >= birthdayGateTime) {
