@@ -76,6 +76,17 @@
     @media(max-width:520px){main{padding:16px 13px 35px}.hero{border-radius:25px}.message{padding:20px}.bear-wrap{height:225px}.moon{width:180px;height:180px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+    /* Large live countdown on the locked treasure-chest screen */
+    .lock-countdown{margin:22px auto 18px;padding:18px 12px;border:2px solid #c99543;border-radius:12px;background:linear-gradient(145deg,#fffdf4,#f3e2b8);box-shadow:inset 0 0 0 3px #fff8e8,0 12px 28px #17324b20}
+    .lock-countdown-title{margin:0 0 13px;color:#80551e;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .lock-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    .lock-countdown-unit{min-width:0;padding:12px 3px 10px;border-radius:8px;background:#173b59;color:#fff4d8;border:1px solid #c99543}
+    .lock-countdown-number{display:block;font:800 clamp(1.8rem,9vw,3.15rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+    .lock-countdown-name{display:block;margin-top:7px;color:#f4d99e;font-size:clamp(.52rem,2.3vw,.68rem);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .lock-countdown-finished{font:800 clamp(1.15rem,5vw,1.8rem) Georgia,serif;color:#173b59;line-height:1.25}
+    @media(max-width:380px){.lock-panel{padding:24px 14px}.lock-countdown{padding:14px 7px}.lock-countdown-grid{gap:4px}.lock-countdown-unit{padding:11px 1px 9px}}
+
     /* One Piece-inspired pirate adventure theme */
     :root{--pink:#e6b85c;--deep:#b77a24;--ink:#17324b;--cream:#fff4d8;--soft:#f8e7bd}
     body{color:#17324b;background:radial-gradient(circle at 12% 12%,#c8e7ed 0,transparent 30%),radial-gradient(circle at 88% 78%,#e9c77d 0,transparent 28%),linear-gradient(135deg,#d8edf0,#f6e7c2 55%,#e8c98b)}
@@ -127,6 +138,16 @@
       <div class="topline">🏴‍☠️ The Grand Line is calling…</div>
       <h1>Captain Viu’s birthday voyage awaits!</h1>
       <p>Your treasure chest unlocks at <strong>12:00 AM IST</strong> on 16 December.</p>
+      <div class="lock-countdown" aria-label="Live countdown until the birthday unlocks">
+        <p class="lock-countdown-title">⏳ Time until the adventure begins</p>
+        <div class="lock-countdown-grid" id="lockCountdownGrid">
+          <div class="lock-countdown-unit"><span class="lock-countdown-number" id="lockCdDays">00</span><span class="lock-countdown-name">Days</span></div>
+          <div class="lock-countdown-unit"><span class="lock-countdown-number" id="lockCdHours">00</span><span class="lock-countdown-name">Hours</span></div>
+          <div class="lock-countdown-unit"><span class="lock-countdown-number" id="lockCdMinutes">00</span><span class="lock-countdown-name">Mins</span></div>
+          <div class="lock-countdown-unit"><span class="lock-countdown-number" id="lockCdSeconds">00</span><span class="lock-countdown-name">Secs</span></div>
+        </div>
+        <div class="lock-countdown-finished" id="lockCountdownFinished" hidden>🎉 THE TREASURE IS UNLOCKED! 🎉</div>
+      </div>
       <p>Got the secret crew code? Enter it to open the treasure early.</p>
       <form class="lock-form" id="unlockForm">
         <input class="lock-input" id="unlockKey" type="password" placeholder="Enter the secret key" aria-label="Secret key" autocomplete="off" required>
@@ -243,7 +264,13 @@
       document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
       document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
       document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('lockCdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('lockCdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('lockCdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('lockCdSeconds').textContent = String(seconds).padStart(2, '0');
       if (remaining === 0) {
+        document.getElementById('lockCountdownGrid').style.display = 'none';
+        document.getElementById('lockCountdownFinished').hidden = false;
         countdown.classList.add('done');
         countdownLabel.textContent = '🎂 IT’S VIU’S BIRTHDAY! HAPPY BIRTHDAY! 🎉';
         document.getElementById('countdownGrid').style.display = 'none';
