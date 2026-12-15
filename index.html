@@ -17,6 +17,13 @@
     @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(14deg)}}
     main{position:relative;z-index:1;max-width:920px;margin:auto;padding:28px 20px 55px}
     .topline{text-align:center;text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:700;color:#b47789;margin:12px 0 28px}
+    .countdown{max-width:520px;margin:0 auto 22px;padding:19px 16px;text-align:center;border:1px solid #f5d4de;border-radius:22px;background:#ffffffc9;box-shadow:0 12px 35px #a45e7612}
+    .countdown-label{margin:0 0 12px;color:#a45c74;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .countdown-unit{padding:10px 4px;border-radius:14px;background:#fff0f3}
+    .countdown-number{display:block;color:#98556d;font:700 clamp(1.45rem,5vw,2rem) 'Playfair Display',serif;font-variant-numeric:tabular-nums}
+    .countdown-name{display:block;margin-top:3px;color:#ae7b8d;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .countdown.done .countdown-label{font-size:1rem;letter-spacing:.04em}
     .hero{text-align:center;padding:clamp(28px,7vw,72px) 22px 38px;border:1px solid #fff;background:#ffffffa8;backdrop-filter:blur(12px);border-radius:34px;box-shadow:0 22px 70px #a45e7620}
     .pill{display:inline-flex;gap:8px;align-items:center;background:#fff0f3;border:1px solid #f8d4de;border-radius:999px;padding:9px 15px;color:#a45c74;font-size:.78rem;font-weight:700}
     h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,5.8rem);line-height:1.02;letter-spacing:-.045em;margin:22px 0 14px;color:#75495a}
@@ -69,6 +76,15 @@
   </div>
   <main>
     <div class="topline">A tiny surprise made with love</div>
+    <section class="countdown" id="birthdayCountdown" aria-label="Countdown to Viu's birthday at midnight India time">
+      <p class="countdown-label" id="countdownLabel">Counting down to Viu’s birthday · 12:00 AM IST</p>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-unit"><span class="countdown-number" id="cdDays">00</span><span class="countdown-name">Days</span></div>
+        <div class="countdown-unit"><span class="countdown-number" id="cdHours">00</span><span class="countdown-name">Hours</span></div>
+        <div class="countdown-unit"><span class="countdown-number" id="cdMinutes">00</span><span class="countdown-name">Minutes</span></div>
+        <div class="countdown-unit"><span class="countdown-number" id="cdSeconds">00</span><span class="countdown-name">Seconds</span></div>
+      </div>
+    </section>
     <section class="hero">
       <div class="pill">🎂 16 December · Viu’s special day</div>
       <h1>Hey, <span>Viu!</span><br>Wake up, sleepyhead.</h1>
@@ -113,6 +129,29 @@
     <footer>Made with <span class="heart">♥</span> for one very special bear.</footer>
   </main>
   <script>
+    // Midnight on 16 December 2026 in India (IST, UTC+05:30).
+    const birthdayTarget = new Date('2026-12-15T18:30:00Z').getTime();
+    const countdown = document.getElementById('birthdayCountdown');
+    const countdownLabel = document.getElementById('countdownLabel');
+    function updateBirthdayCountdown() {
+      const remaining = Math.max(0, birthdayTarget - Date.now());
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+      if (remaining === 0) {
+        countdown.classList.add('done');
+        countdownLabel.textContent = '🎂 IT’S VIU’S BIRTHDAY! HAPPY BIRTHDAY! 🎉';
+        document.getElementById('countdownGrid').style.display = 'none';
+      }
+    }
+    updateBirthdayCountdown();
+    setInterval(updateBirthdayCountdown, 1000);
+
     const button = document.getElementById('wakeButton');
     const bear = document.getElementById('bear');
     const zzz = document.getElementById('zzz');
