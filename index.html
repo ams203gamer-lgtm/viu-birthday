@@ -43,16 +43,13 @@
     .wish p{color:#947984;line-height:1.8}
     .final{margin:35px auto 0;text-align:center;padding:35px 16px;border-top:1px solid #eecbd5}
     .brother-note{max-width:690px;margin:10px auto 30px;padding:24px 20px;text-align:center;border:1px solid #f4d8df;border-radius:24px;background:#ffffffb8;color:#8d5c70;line-height:1.8}
-    /* Keep the YouTube audio source active, but completely out of the visible page. */
-    .song-card{display:block;position:fixed;left:-10000px;top:0;width:200px;height:200px;margin:0;padding:0;overflow:hidden;opacity:0;pointer-events:none;border:0;background:transparent}
-    .song-card h2{display:none}
-    .song-card p{display:none}
+    /* Tiny, visible YouTube player: playback starts from the wake-button tap. */
+    .song-card{display:none;position:fixed;right:10px;bottom:10px;z-index:20;width:160px;margin:0;padding:5px;border:1px solid #efc6d2;border-radius:12px;background:#fffaf5eF;box-shadow:0 5px 18px #75495a30}
+    .song-card h2,.song-card p{display:none}
     .song-card.show{display:block}
-    .song-card.playing-mini{left:-10000px;right:auto;bottom:auto;z-index:-1}
-    .song-card.playing-mini h2,.song-card.playing-mini p{display:none}
-    .video-frame{position:relative;width:200px;height:200px;overflow:hidden;border-radius:0;background:transparent;margin:0}
-    .song-card:not(.playing-mini) .video-frame{margin-top:0}
+    .video-frame{position:relative;width:150px;height:84px;overflow:hidden;border-radius:7px;background:#241820;margin:0}
     .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    @media(max-width:520px){.song-card{right:7px;bottom:7px;width:132px;padding:4px}.video-frame{width:122px;height:69px}}
     .final .bear-small{font-size:2.2rem}
     .final h2{font:800 clamp(1.8rem,6vw,3.1rem) 'Playfair Display',serif;color:#bd6e88;margin:12px 0}
     footer{text-align:center;color:#b08b98;font-size:.75rem;padding:12px}
@@ -134,10 +131,10 @@
       zzz.style.display = awake ? 'none' : 'block';
       surprise.classList.toggle('show', awake);
       songCard.classList.toggle('show', awake);
-      songCard.classList.toggle('playing-mini', awake);
+      
       if (awake) {
         // The wake button click is the user's gesture, so start the song here.
-        songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&end=105&autoplay=1&playsinline=1&loop=1&playlist=r8J-Dp9SGMw&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1';
+        songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&end=105&autoplay=1&playsinline=1&loop=1&playlist=r8J-Dp9SGMw&controls=1&disablekb=0&fs=0&rel=0&modestbranding=1';
         setTimeout(() => brotherNote.scrollIntoView({behavior: 'smooth', block: 'center'}), 250);
       } else {
         songPlayer.src = 'about:blank';
