@@ -24,6 +24,17 @@
     .countdown-number{display:block;color:#98556d;font:700 clamp(1.45rem,5vw,2rem) 'Playfair Display',serif;font-variant-numeric:tabular-nums}
     .countdown-name{display:block;margin-top:3px;color:#ae7b8d;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
     .countdown.done .countdown-label{font-size:1rem;letter-spacing:.04em}
+    .lock-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 15%,#ffe0e8,#fff8f4 55%,#fff0f4);text-align:center}
+    .lock-panel{width:min(100%,430px);padding:30px 24px;border:1px solid #f3d2dc;border-radius:28px;background:#ffffffed;box-shadow:0 24px 80px #a45e7630}
+    .lock-icon{font-size:3.2rem;margin-bottom:8px}
+    .lock-panel h1{font-size:clamp(2rem,8vw,3rem);margin:10px 0;color:#75495a}
+    .lock-panel p{color:#866b75;line-height:1.7}
+    .lock-form{display:flex;gap:8px;margin-top:18px}
+    .lock-input{min-width:0;flex:1;border:1px solid #e8c3cf;border-radius:999px;padding:13px 15px;font:600 1rem 'DM Sans',sans-serif;color:#543c46;background:#fffafd}
+    .lock-input:focus{outline:3px solid #f4c6d4;outline-offset:2px}
+    .lock-error{min-height:1.3em;color:#b33d60!important;font-size:.85rem;margin:10px 0 0}
+    .lock-hint{font-size:.8rem;color:#aa8290!important;margin-top:16px}
+    body.locked{overflow:hidden}
     .hero{text-align:center;padding:clamp(28px,7vw,72px) 22px 38px;border:1px solid #fff;background:#ffffffa8;backdrop-filter:blur(12px);border-radius:34px;box-shadow:0 22px 70px #a45e7620}
     .pill{display:inline-flex;gap:8px;align-items:center;background:#fff0f3;border:1px solid #f8d4de;border-radius:999px;padding:9px 15px;color:#a45c74;font-size:.78rem;font-weight:700}
     h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,5.8rem);line-height:1.02;letter-spacing:-.045em;margin:22px 0 14px;color:#75495a}
@@ -67,6 +78,21 @@
   </style>
 </head>
 <body>
+  <section class="lock-screen" id="lockScreen" aria-label="Birthday surprise locked until midnight">
+    <div class="lock-panel">
+      <div class="lock-icon" aria-hidden="true">🔒🐻</div>
+      <div class="topline">A little surprise is waiting</div>
+      <h1>Viu’s birthday is almost here!</h1>
+      <p>This birthday surprise opens automatically at <strong>12:00 AM IST</strong> on 16 December.</p>
+      <p>Have the secret key? Enter it to open the surprise early.</p>
+      <form class="lock-form" id="unlockForm">
+        <input class="lock-input" id="unlockKey" type="password" placeholder="Enter the secret key" aria-label="Secret key" autocomplete="off" required>
+        <button class="button" type="submit">Unlock</button>
+      </form>
+      <p class="lock-error" id="lockError" role="status" aria-live="polite"></p>
+      <p class="lock-hint">The surprise unlocks itself at midnight, India time. ♡</p>
+    </div>
+  </section>
   <div class="sparkles" aria-hidden="true">
     <span class="sparkle" style="left:8%;top:18%;font-size:24px">✦</span>
     <span class="sparkle" style="left:86%;top:13%;font-size:18px;animation-delay:1s">♡</span>
@@ -129,6 +155,37 @@
     <footer>Made with <span class="heart">♥</span> for one very special bear.</footer>
   </main>
   <script>
+    // Birthday gate: the page opens at midnight IST, or early with the shared key.
+    const birthdayGateTime = new Date('2026-12-15T18:30:00Z').getTime();
+    const lockScreen = document.getElementById('lockScreen');
+    const unlockForm = document.getElementById('unlockForm');
+    const unlockKey = document.getElementById('unlockKey');
+    const lockError = document.getElementById('lockError');
+    function openBirthdayPage() {
+      lockScreen.style.display = 'none';
+      document.body.classList.remove('locked');
+    }
+    document.body.classList.add('locked');
+    if (Date.now() >= birthdayGateTime) {
+      openBirthdayPage();
+    } else {
+      unlockForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        if (unlockKey.value === 'monkeyviu') {
+          openBirthdayPage();
+        } else {
+          lockError.textContent = 'That key doesn’t match. Try again! 🐵';
+          unlockKey.select();
+        }
+      });
+      const gateTimer = setInterval(function() {
+        if (Date.now() >= birthdayGateTime) {
+          clearInterval(gateTimer);
+          openBirthdayPage();
+        }
+      }, 1000);
+    }
+
     // Midnight on 16 December 2026 in India (IST, UTC+05:30).
     const birthdayTarget = new Date('2026-12-15T18:30:00Z').getTime();
     const countdown = document.getElementById('birthdayCountdown');
