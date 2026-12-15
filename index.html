@@ -136,6 +136,10 @@
     .wish p{color:#637581}
     .brother-note{border:2px dashed #c99543;border-radius:12px;background:#fff8e8;color:#244c63}
     .song-card{border:2px solid #c99543;border-radius:8px;background:#fff4d8}
+    .tune-toggle{position:fixed;left:10px;bottom:10px;z-index:30;border:2px solid #c99543;border-radius:999px;padding:10px 13px;background:#173b59;color:#fff4d8;font:700 .78rem 'DM Sans',sans-serif;box-shadow:0 5px 18px #17324b35;cursor:pointer}
+    .tune-toggle:focus-visible{outline:3px solid #c99543;outline-offset:3px}
+    @media(max-width:520px){.tune-toggle{left:7px;bottom:7px;padding:8px 10px;font-size:.7rem}}
+
     .final{border-top:2px dashed #c99543}
     .final h2{font-family:Georgia,serif;color:#9a621d}
     footer{color:#806d50}
@@ -230,7 +234,67 @@
     </section>
     <footer>Made with <span class="heart">♥</span> for one very special pirate captain.</footer>
   </main>
+  <button class="tune-toggle" id="birthdayTuneToggle" type="button" aria-pressed="false" hidden>♫ Birthday tune: Off</button>
   <script>
+    // Original, gentle birthday melody generated in-browser (no external audio file).
+    const tuneToggle = document.getElementById('birthdayTuneToggle');
+    let birthdayAudio = null;
+    let birthdayTuneTimer = null;
+    let birthdayTunePlaying = false;
+    const birthdayNotes = [523.25,659.25,783.99,659.25,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25];
+    function playBirthdayPhrase() {
+      if (!birthdayAudio || birthdayAudio.state !== 'running' || !birthdayTunePlaying) return;
+      const start = birthdayAudio.currentTime + 0.05;
+      birthdayNotes.forEach((frequency, index) => {
+        const when = start + index * 0.31;
+        const oscillator = birthdayAudio.createOscillator();
+        const volume = birthdayAudio.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(frequency, when);
+        volume.gain.setValueAtTime(0.0001, when);
+        volume.gain.exponentialRampToValueAtTime(0.12, when + 0.025);
+        volume.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
+        oscillator.connect(volume);
+        volume.connect(birthdayAudio.destination);
+        oscillator.start(when);
+        oscillator.stop(when + 0.26);
+      });
+    }
+    async function startBirthdayTune() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        tuneToggle.hidden = false;
+        tuneToggle.textContent = '♫ Audio unavailable';
+        return;
+      }
+      try {
+        if (!birthdayAudio) birthdayAudio = new AudioContextClass();
+        await birthdayAudio.resume();
+        birthdayTunePlaying = true;
+        tuneToggle.hidden = false;
+        tuneToggle.textContent = '♫ Birthday tune: On';
+        tuneToggle.setAttribute('aria-pressed', 'true');
+        playBirthdayPhrase();
+        if (birthdayTuneTimer) clearInterval(birthdayTuneTimer);
+        birthdayTuneTimer = setInterval(playBirthdayPhrase, 5600);
+      } catch (error) {
+        tuneToggle.hidden = false;
+        tuneToggle.textContent = '♫ Tap to play tune';
+      }
+    }
+    function stopBirthdayTune() {
+      birthdayTunePlaying = false;
+      if (birthdayTuneTimer) clearInterval(birthdayTuneTimer);
+      birthdayTuneTimer = null;
+      tuneToggle.hidden = false;
+      tuneToggle.textContent = '♫ Birthday tune: Off';
+      tuneToggle.setAttribute('aria-pressed', 'false');
+    }
+    tuneToggle.addEventListener('click', () => {
+      if (birthdayTunePlaying) stopBirthdayTune();
+      else startBirthdayTune();
+    });
+
     // Birthday gate: the page opens at midnight IST, or early with the shared key.
     const birthdayGateTime = new Date('2026-12-15T18:30:00Z').getTime();
     const lockScreen = document.getElementById('lockScreen');
@@ -272,7 +336,15 @@
       lockScreen.style.display = 'none';
       document.body.classList.remove('locked');
       launchBirthdayCelebration();
+      tuneToggle.hidden = false;
+      // Audio starts after a user gesture; browsers block sound on automatic midnight unlock.
     }
+    function startTuneOnFirstBirthdayTap(event) {
+      if (!birthdayPageOpened || event.target === tuneToggle) return;
+      document.removeEventListener('pointerdown', startTuneOnFirstBirthdayTap, true);
+      startBirthdayTune();
+    }
+    document.addEventListener('pointerdown', startTuneOnFirstBirthdayTap, true);
     document.body.classList.add('locked');
     if (Date.now() >= birthdayGateTime) {
       openBirthdayPage();
@@ -281,6 +353,7 @@
         event.preventDefault();
         if (unlockKey.value === 'monkeyviu') {
           openBirthdayPage();
+          startBirthdayTune();
         } else {
           lockError.textContent = 'That key doesn’t match. Try again! 🐵';
           unlockKey.select();
@@ -343,11 +416,14 @@
       songCard.classList.toggle('show', awake);
       
       if (awake) {
+        // Switch from the birthday melody to the Punjabi brother song so the two do not overlap.
+        stopBirthdayTune();
         // The wake button click is the user's gesture, so start the song here.
         songPlayer.src = 'https://www.youtube-nocookie.com/embed/r8J-Dp9SGMw?start=35&end=105&autoplay=1&playsinline=1&loop=1&playlist=r8J-Dp9SGMw&controls=1&disablekb=0&fs=0&rel=0&modestbranding=1';
         setTimeout(() => brotherNote.scrollIntoView({behavior: 'smooth', block: 'center'}), 250);
       } else {
         songPlayer.src = 'about:blank';
+        startBirthdayTune();
       }
       button.textContent = awake ? 'Give the bear another nap 😴' : 'Wake the birthday bear ✨';
     });
