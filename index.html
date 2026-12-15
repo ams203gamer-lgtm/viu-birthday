@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>For Viu ♡ — A Bear-y Special Birthday</title>
+  <meta name="description" content="A little birthday surprise for Viu, our favourite hibernating bear.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root{--pink:#f6a9bb;--deep:#9b536b;--ink:#543c46;--cream:#fffaf5;--soft:#fff0f3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 15%,#ffe0e8 0,transparent 28%),radial-gradient(circle at 85% 75%,#fbe8d9 0,transparent 30%),linear-gradient(135deg,#fff8f4,#fff0f4);overflow-x:hidden}
+    .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .sparkle{position:absolute;color:#eaa0b4;opacity:.55;animation:float 7s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(14deg)}}
+    main{position:relative;z-index:1;max-width:920px;margin:auto;padding:28px 20px 55px}
+    .topline{text-align:center;text-transform:uppercase;letter-spacing:.24em;font-size:.7rem;font-weight:700;color:#b47789;margin:12px 0 28px}
+    .hero{text-align:center;padding:clamp(28px,7vw,72px) 22px 38px;border:1px solid #fff;background:#ffffffa8;backdrop-filter:blur(12px);border-radius:34px;box-shadow:0 22px 70px #a45e7620}
+    .pill{display:inline-flex;gap:8px;align-items:center;background:#fff0f3;border:1px solid #f8d4de;border-radius:999px;padding:9px 15px;color:#a45c74;font-size:.78rem;font-weight:700}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,5.8rem);line-height:1.02;letter-spacing:-.045em;margin:22px 0 14px;color:#75495a}
+    h1 span{color:#d77e99}
+    .subtitle{font-size:clamp(1rem,2.8vw,1.18rem);line-height:1.8;max-width:580px;margin:0 auto;color:#866b75}
+    .bear-wrap{position:relative;width:min(290px,75vw);height:255px;margin:32px auto 22px;display:grid;place-items:center}
+    .moon{position:absolute;width:210px;height:210px;border-radius:50%;background:#ffe7c8;box-shadow:0 0 0 14px #fff7e9aa,0 0 55px #f4cda5;top:18px}
+    .bear{position:relative;font-size:clamp(8rem,29vw,11rem);filter:drop-shadow(0 15px 8px #7e4b4b25);transform-origin:center bottom;transition:transform .5s}
+    .bear.awake{animation:wake .7s ease}
+    @keyframes wake{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-10deg) scale(1.12)}70%{transform:rotate(8deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+    .zzz{position:absolute;right:15px;top:18px;color:#b17a8c;font-weight:700;font-size:1.35rem;animation:zzz 2.3s ease-in-out infinite}
+    @keyframes zzz{0%,100%{transform:translateY(8px);opacity:.35}50%{transform:translateY(-10px);opacity:1}}
+    .button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(135deg,#df8da5,#c66e8b);color:white;font:700 1rem 'DM Sans',sans-serif;box-shadow:0 10px 22px #c66e8b40;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .button:hover{transform:translateY(-3px);box-shadow:0 14px 28px #c66e8b55}
+    .button:focus-visible{outline:3px solid #75495a;outline-offset:4px}
+    .message{max-width:690px;margin:26px auto 0;padding:25px 26px;background:#fffaf5;border:1px solid #f6e6df;border-radius:24px;line-height:1.9;color:#80646e}
+    .message strong{color:#9b536b}
+    .surprise{display:none;margin:20px auto 0;max-width:650px;padding:20px;border-radius:20px;background:#fff0f3;color:#92566c;line-height:1.8;animation:appear .5s ease}
+    .surprise.show{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .wish{text-align:center;padding:56px 10px 18px}
+    .wish .tiny{color:#b47789;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;font-weight:700}
+    .wish h2{font:700 clamp(2rem,6vw,3.6rem) 'Playfair Display',serif;color:#75495a;margin:12px 0}
+    .wish p{color:#947984;line-height:1.8}
+    .final{margin:35px auto 0;text-align:center;padding:35px 16px;border-top:1px solid #eecbd5}
+    .final .bear-small{font-size:2.2rem}
+    .final h2{font:800 clamp(1.8rem,6vw,3.1rem) 'Playfair Display',serif;color:#bd6e88;margin:12px 0}
+    footer{text-align:center;color:#b08b98;font-size:.75rem;padding:12px}
+    .heart{display:inline-block;color:#d77e99;animation:beat 1.2s infinite}
+    @keyframes beat{50%{transform:scale(1.25)}}
+    @media(max-width:520px){main{padding:16px 13px 35px}.hero{border-radius:25px}.message{padding:20px}.bear-wrap{height:225px}.moon{width:180px;height:180px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle" style="left:8%;top:18%;font-size:24px">✦</span>
+    <span class="sparkle" style="left:86%;top:13%;font-size:18px;animation-delay:1s">♡</span>
+    <span class="sparkle" style="left:13%;top:72%;font-size:19px;animation-delay:2s">✧</span>
+    <span class="sparkle" style="left:91%;top:64%;font-size:26px;animation-delay:3s">✦</span>
+    <span class="sparkle" style="left:72%;top:88%;font-size:17px;animation-delay:1.5s">♡</span>
+  </div>
+  <main>
+    <div class="topline">A tiny surprise made with love</div>
+    <section class="hero">
+      <div class="pill">🎂 16 December · Viu’s special day</div>
+      <h1>Hey, <span>Viu!</span><br>Wake up, sleepyhead.</h1>
+      <p class="subtitle">The world can wait a little… but your birthday cake definitely cannot. Someone very special is having a birthday!</p>
+      <div class="bear-wrap">
+        <div class="moon"></div>
+        <div class="bear" id="bear" role="img" aria-label="A cute sleeping bear">🐻‍❄️</div>
+        <div class="zzz" id="zzz" aria-hidden="true">Z z z…</div>
+      </div>
+      <button class="button" id="wakeButton" type="button">Wake the birthday bear ✨</button>
+      <div class="surprise" id="surprise" role="status" aria-live="polite">
+        <strong>GOOD MORNING, BIRTHDAY BEAR! 🥳</strong><br>
+        Surprise! Today is all about you, Viu. Sending you the biggest hug, the sweetest cake, and a whole sky full of happy wishes. 💗
+      </div>
+      <div class="message">
+        Dear Viu,<br><br>
+        May your days be filled with silly laughter, lovely surprises, delicious food, and people who make you feel at home. Keep being your wonderfully unique self. You deserve all the happiness in the world — today and every day.<br><br>
+        Have the <strong>bear-y best birthday</strong> ever! 🧸
+      </div>
+    </section>
+    <section class="wish">
+      <div class="tiny">A little birthday wish</div>
+      <h2>More smiles. More adventures. More cake.</h2>
+      <p>May this new year of your life be softer than a teddy bear hug<br>and sweeter than your favourite dessert. <span class="heart">♥</span></p>
+      <div style="font-size:2rem;margin-top:18px" aria-hidden="true">🎈 🎁 🍰 🌷</div>
+    </section>
+    <section class="final">
+      <div class="bear-small" aria-hidden="true">🐻💤</div>
+      <h2>Happy birthday hibernating bear</h2>
+      <p>Made especially for Viu, with lots of love. ♡</p>
+    </section>
+    <footer>Made with <span class="heart">♥</span> for one very special bear.</footer>
+  </main>
+  <script>
+    const button = document.getElementById('wakeButton');
+    const bear = document.getElementById('bear');
+    const zzz = document.getElementById('zzz');
+    const surprise = document.getElementById('surprise');
+    let awake = false;
+    button.addEventListener('click', () => {
+      awake = !awake;
+      bear.textContent = awake ? '🐻' : '🐻‍❄️';
+      bear.setAttribute('aria-label', awake ? 'A happy awake bear' : 'A cute sleeping bear');
+      bear.classList.remove('awake');
+      void bear.offsetWidth;
+      bear.classList.add('awake');
+      zzz.style.display = awake ? 'none' : 'block';
+      surprise.classList.toggle('show', awake);
+      button.textContent = awake ? 'Give the bear another nap 😴' : 'Wake the birthday bear ✨';
+    });
+  </script>
+</body>
+</html>
