@@ -340,7 +340,7 @@
       // Audio starts after a user gesture; browsers block sound on automatic midnight unlock.
     }
     function startTuneOnFirstBirthdayTap(event) {
-      if (!birthdayPageOpened || event.target === tuneToggle) return;
+      if (!birthdayPageOpened || event.target === tuneToggle || event.target.closest('#wakeButton')) return;
       document.removeEventListener('pointerdown', startTuneOnFirstBirthdayTap, true);
       startBirthdayTune();
     }
