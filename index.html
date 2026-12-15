@@ -241,6 +241,8 @@
     let birthdayAudio = null;
     let birthdayTuneTimer = null;
     let birthdayTunePlaying = false;
+    let birthdayTuneRequest = 0;
+    const activeBirthdayOscillators = new Set();
     const birthdayNotes = [523.25,659.25,783.99,659.25,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25];
     function playBirthdayPhrase() {
       if (!birthdayAudio || birthdayAudio.state !== 'running' || !birthdayTunePlaying) return;
@@ -256,11 +258,14 @@
         volume.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
         oscillator.connect(volume);
         volume.connect(birthdayAudio.destination);
+        activeBirthdayOscillators.add(oscillator);
+        oscillator.addEventListener('ended', () => activeBirthdayOscillators.delete(oscillator), {once:true});
         oscillator.start(when);
         oscillator.stop(when + 0.26);
       });
     }
     async function startBirthdayTune() {
+      const request = ++birthdayTuneRequest;
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) {
         tuneToggle.hidden = false;
@@ -270,6 +275,7 @@
       try {
         if (!birthdayAudio) birthdayAudio = new AudioContextClass();
         await birthdayAudio.resume();
+        if (request !== birthdayTuneRequest) return;
         birthdayTunePlaying = true;
         tuneToggle.hidden = false;
         tuneToggle.textContent = '♫ Birthday tune: On';
@@ -283,9 +289,15 @@
       }
     }
     function stopBirthdayTune() {
+      ++birthdayTuneRequest;
       birthdayTunePlaying = false;
       if (birthdayTuneTimer) clearInterval(birthdayTuneTimer);
       birthdayTuneTimer = null;
+      // Stop notes that were already scheduled, not just future repeats.
+      for (const oscillator of activeBirthdayOscillators) {
+        try { oscillator.stop(); } catch (error) {}
+      }
+      activeBirthdayOscillators.clear();
       tuneToggle.hidden = false;
       tuneToggle.textContent = '♫ Birthday tune: Off';
       tuneToggle.setAttribute('aria-pressed', 'false');
