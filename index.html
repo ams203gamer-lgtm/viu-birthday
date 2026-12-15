@@ -234,74 +234,45 @@
     </section>
     <footer>Made with <span class="heart">♥</span> for one very special pirate captain.</footer>
   </main>
-  <button class="tune-toggle" id="birthdayTuneToggle" type="button" aria-pressed="false" hidden>♫ Birthday tune: Off</button>
+  <audio id="customBirthdaySong" src="./viu-birthday-song.mp4" preload="auto" loop></audio>
+  <button class="tune-toggle" id="birthdayTuneToggle" type="button" aria-pressed="false" hidden>♫ Birthday song: Off</button>
   <script>
-    // Original, gentle birthday melody generated in-browser (no external audio file).
+    // Use the uploaded MP4 as the birthday song. Playback begins only after a user gesture.
     const tuneToggle = document.getElementById('birthdayTuneToggle');
-    let birthdayAudio = null;
-    let birthdayTuneTimer = null;
+    const birthdaySong = document.getElementById('customBirthdaySong');
     let birthdayTunePlaying = false;
-    let birthdayTuneRequest = 0;
-    const activeBirthdayOscillators = new Set();
-    const birthdayNotes = [523.25,659.25,783.99,659.25,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25];
-    function playBirthdayPhrase() {
-      if (!birthdayAudio || birthdayAudio.state !== 'running' || !birthdayTunePlaying) return;
-      const start = birthdayAudio.currentTime + 0.05;
-      birthdayNotes.forEach((frequency, index) => {
-        const when = start + index * 0.31;
-        const oscillator = birthdayAudio.createOscillator();
-        const volume = birthdayAudio.createGain();
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(frequency, when);
-        volume.gain.setValueAtTime(0.0001, when);
-        volume.gain.exponentialRampToValueAtTime(0.12, when + 0.025);
-        volume.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
-        oscillator.connect(volume);
-        volume.connect(birthdayAudio.destination);
-        activeBirthdayOscillators.add(oscillator);
-        oscillator.addEventListener('ended', () => activeBirthdayOscillators.delete(oscillator), {once:true});
-        oscillator.start(when);
-        oscillator.stop(when + 0.26);
-      });
-    }
     async function startBirthdayTune() {
-      const request = ++birthdayTuneRequest;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        tuneToggle.hidden = false;
-        tuneToggle.textContent = '♫ Audio unavailable';
-        return;
-      }
       try {
-        if (!birthdayAudio) birthdayAudio = new AudioContextClass();
-        await birthdayAudio.resume();
-        if (request !== birthdayTuneRequest) return;
+        birthdaySong.currentTime = 0;
+        await birthdaySong.play();
         birthdayTunePlaying = true;
         tuneToggle.hidden = false;
-        tuneToggle.textContent = '♫ Birthday tune: On';
+        tuneToggle.textContent = '♫ Birthday song: On';
         tuneToggle.setAttribute('aria-pressed', 'true');
-        playBirthdayPhrase();
-        if (birthdayTuneTimer) clearInterval(birthdayTuneTimer);
-        birthdayTuneTimer = setInterval(playBirthdayPhrase, 5600);
       } catch (error) {
+        birthdayTunePlaying = false;
         tuneToggle.hidden = false;
-        tuneToggle.textContent = '♫ Tap to play tune';
+        tuneToggle.textContent = '♫ Tap to play birthday song';
+        tuneToggle.setAttribute('aria-pressed', 'false');
       }
     }
     function stopBirthdayTune() {
-      ++birthdayTuneRequest;
+      birthdaySong.pause();
+      birthdaySong.currentTime = 0;
       birthdayTunePlaying = false;
-      if (birthdayTuneTimer) clearInterval(birthdayTuneTimer);
-      birthdayTuneTimer = null;
-      // Stop notes that were already scheduled, not just future repeats.
-      for (const oscillator of activeBirthdayOscillators) {
-        try { oscillator.stop(); } catch (error) {}
-      }
-      activeBirthdayOscillators.clear();
       tuneToggle.hidden = false;
-      tuneToggle.textContent = '♫ Birthday tune: Off';
+      tuneToggle.textContent = '♫ Birthday song: Off';
       tuneToggle.setAttribute('aria-pressed', 'false');
     }
+    birthdaySong.addEventListener('ended', () => {
+      birthdayTunePlaying = false;
+      tuneToggle.textContent = '♫ Birthday song: Off';
+      tuneToggle.setAttribute('aria-pressed', 'false');
+    });
+    tuneToggle.addEventListener('click', () => {
+      if (birthdayTunePlaying) stopBirthdayTune();
+      else startBirthdayTune();
+    });
     tuneToggle.addEventListener('click', () => {
       if (birthdayTunePlaying) stopBirthdayTune();
       else startBirthdayTune();
