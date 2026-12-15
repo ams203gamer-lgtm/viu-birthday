@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff1f4">
-  <title>For Viu ♡ — A Bear-y Special Birthday</title>
+  <meta name="theme-color" content="#102b45">
+  <title>Viu’s Birthday Voyage — One Piece Edition</title>
   <meta name="description" content="A little birthday surprise for Viu, our favourite hibernating bear.">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
@@ -75,22 +75,65 @@
     @keyframes beat{50%{transform:scale(1.25)}}
     @media(max-width:520px){main{padding:16px 13px 35px}.hero{border-radius:25px}.message{padding:20px}.bear-wrap{height:225px}.moon{width:180px;height:180px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+    /* One Piece-inspired pirate adventure theme */
+    :root{--pink:#e6b85c;--deep:#b77a24;--ink:#17324b;--cream:#fff4d8;--soft:#f8e7bd}
+    body{color:#17324b;background:radial-gradient(circle at 12% 12%,#c8e7ed 0,transparent 30%),radial-gradient(circle at 88% 78%,#e9c77d 0,transparent 28%),linear-gradient(135deg,#d8edf0,#f6e7c2 55%,#e8c98b)}
+    .sparkle{color:#c58a2d}
+    .topline{color:#9a6a25}
+    .countdown{border:2px solid #c99543;border-radius:12px;background:#fff8e8eF;box-shadow:0 12px 35px #17324b20}
+    .countdown-label{color:#94621f}
+    .countdown-unit{border-radius:8px;background:#f3e2b8;border:1px solid #ddbd79}
+    .countdown-number{color:#173b59}
+    .countdown-name{color:#916b34}
+    .lock-screen{background:radial-gradient(circle at 20% 15%,#d6edf0,#fff4d8 55%,#dfc18a)}
+    .lock-panel{border:3px solid #b9822d;border-radius:12px;background:#fff8e8f2;box-shadow:0 24px 80px #17324b35}
+    .lock-icon{font-size:3.2rem}
+    .lock-panel h1{font-family:Georgia,serif;color:#173b59}
+    .lock-panel p{color:#526a78}
+    .lock-input{border:2px solid #d0a45c;border-radius:8px;color:#17324b;background:#fffdf5}
+    .lock-input:focus{outline:3px solid #e5c27f}
+    .lock-error{color:#a33d2b!important}
+    .lock-hint{color:#98723c!important}
+    .hero{border:2px solid #c99543;background:#fff9e9d9;border-radius:16px;box-shadow:0 22px 70px #17324b24}
+    .pill{background:#f4e2b9;border:1px solid #d6ad65;border-radius:7px;color:#80551e}
+    h1{font-family:Georgia,serif;color:#173b59}
+    h1 span{color:#b77a24}
+    .subtitle{color:#526a78}
+    .moon{background:#f2d48e;box-shadow:0 0 0 14px #fff5d5aa,0 0 55px #d4a34c}
+    .zzz{color:#9b702d}
+    .button{border-radius:8px;background:linear-gradient(135deg,#1e5678,#12344f);color:#fff5db;box-shadow:0 10px 22px #17324b40}
+    .button:hover{box-shadow:0 14px 28px #17324b55}
+    .button:focus-visible{outline:3px solid #c99543}
+    .message{background:#fff4d8;border:2px solid #e1c58e;border-radius:12px;color:#52616b}
+    .message strong{color:#9a621d}
+    .surprise{border:1px solid #d7b66e;border-radius:12px;background:#f6e7c4;color:#244c63}
+    .wish .tiny{color:#946a2c}
+    .wish h2{font-family:Georgia,serif;color:#173b59}
+    .wish p{color:#637581}
+    .brother-note{border:2px dashed #c99543;border-radius:12px;background:#fff8e8;color:#244c63}
+    .song-card{border:2px solid #c99543;border-radius:8px;background:#fff4d8}
+    .final{border-top:2px dashed #c99543}
+    .final h2{font-family:Georgia,serif;color:#9a621d}
+    footer{color:#806d50}
+    .heart{color:#c13d38}
+
   </style>
 </head>
 <body>
   <section class="lock-screen" id="lockScreen" aria-label="Birthday surprise locked until midnight">
     <div class="lock-panel">
       <div class="lock-icon" aria-hidden="true">🔒🐻</div>
-      <div class="topline">A little surprise is waiting</div>
-      <h1>Viu’s birthday is almost here!</h1>
-      <p>This birthday surprise opens automatically at <strong>12:00 AM IST</strong> on 16 December.</p>
-      <p>Have the secret key? Enter it to open the surprise early.</p>
+      <div class="topline">🏴‍☠️ The Grand Line is calling…</div>
+      <h1>Captain Viu’s birthday voyage awaits!</h1>
+      <p>Your treasure chest unlocks at <strong>12:00 AM IST</strong> on 16 December.</p>
+      <p>Got the secret crew code? Enter it to open the treasure early.</p>
       <form class="lock-form" id="unlockForm">
         <input class="lock-input" id="unlockKey" type="password" placeholder="Enter the secret key" aria-label="Secret key" autocomplete="off" required>
         <button class="button" type="submit">Unlock</button>
       </form>
       <p class="lock-error" id="lockError" role="status" aria-live="polite"></p>
-      <p class="lock-hint">The surprise unlocks itself at midnight, India time. ♡</p>
+      <p class="lock-hint">The Grand Line birthday adventure begins at midnight, India time. ☠️</p>
     </div>
   </section>
   <div class="sparkles" aria-hidden="true">
@@ -101,7 +144,7 @@
     <span class="sparkle" style="left:72%;top:88%;font-size:17px;animation-delay:1.5s">♡</span>
   </div>
   <main>
-    <div class="topline">A tiny surprise made with love</div>
+    <div class="topline">🏴‍☠️ Welcome aboard · Viu’s birthday voyage</div>
     <section class="countdown" id="birthdayCountdown" aria-label="Countdown to Viu's birthday at midnight India time">
       <p class="countdown-label" id="countdownLabel">Counting down to Viu’s birthday · 12:00 AM IST</p>
       <div class="countdown-grid" id="countdownGrid">
@@ -112,31 +155,31 @@
       </div>
     </section>
     <section class="hero">
-      <div class="pill">🎂 16 December · Viu’s special day</div>
+      <div class="pill">☠️ 16 December · Captain Viu’s special day</div>
       <h1>Hey, <span>Viu!</span><br>Wake up, sleepyhead.</h1>
-      <p class="subtitle">The world can wait a little… but your birthday cake definitely cannot. Someone very special is having a birthday!</p>
+      <p class="subtitle">The seas are waiting, the crew is ready, and the greatest treasure today is celebrating you, Captain Viu!</p>
       <div class="bear-wrap">
         <div class="moon"></div>
         <div class="bear" id="bear" role="img" aria-label="A cute sleeping bear">🐻‍❄️</div>
         <div class="zzz" id="zzz" aria-hidden="true">Z z z…</div>
       </div>
-      <button class="button" id="wakeButton" type="button">Wake the birthday bear ✨</button>
+      <button class="button" id="wakeButton" type="button">Set sail, sleepy captain! ☠️</button>
       <div class="surprise" id="surprise" role="status" aria-live="polite">
-        <strong>GOOD MORNING, BIRTHDAY BEAR! 🥳</strong><br>
-        Surprise! Today is all about you, Viu. Sending you the biggest hug, the sweetest cake, and a whole sky full of happy wishes. 💗
+        <strong>THE ADVENTURE BEGINS, CAPTAIN VIU! 🏴‍☠️</strong><br>
+        Surprise! Your crew is cheering for you. May your birthday be packed with laughter, legendary adventures, and a mountain of cake! 🎂
       </div>
       <div class="message">
         Dear Viu,<br><br>
         May your days be filled with silly laughter, lovely surprises, delicious food, and people who make you feel at home. Keep being your wonderfully unique self. You deserve all the happiness in the world — today and every day.<br><br>
-        Have the <strong>bear-y best birthday</strong> ever! 🧸
+        Have the <strong>most legendary birthday on the Grand Line</strong> ever, Captain! 🏴‍☠️
       </div>
     </section>
     <section class="brother-note">
       Viu, you are my special Pi-5 and my favorite monkey ever! 🐵❤️
     </section>
     <section class="wish">
-      <div class="tiny">A little birthday wish</div>
-      <h2>More smiles. More adventures. More cake.</h2>
+      <div class="tiny">Your next great adventure</div>
+      <h2>More adventures. More treasure. More cake.</h2>
       <p>May this new year of your life be softer than a teddy bear hug<br>and sweeter than your favourite dessert. <span class="heart">♥</span></p>
       <div style="font-size:2rem;margin-top:18px" aria-hidden="true">🎈 🎁 🍰 🌷</div>
     </section>
@@ -149,10 +192,10 @@
     </section>
     <section class="final">
       <div class="bear-small" aria-hidden="true">🐻💤</div>
-      <h2>Happy birthday hibernating bear</h2>
-      <p>Made especially for Viu, with lots of love. ♡</p>
+      <h2>Happy birthday, Captain Viu</h2>
+      <p>A birthday voyage made for our favourite captain. ♡</p>
     </section>
-    <footer>Made with <span class="heart">♥</span> for one very special bear.</footer>
+    <footer>Made with <span class="heart">♥</span> for one very special pirate captain.</footer>
   </main>
   <script>
     // Birthday gate: the page opens at midnight IST, or early with the shared key.
